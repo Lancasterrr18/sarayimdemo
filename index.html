@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarayım Restaurant & Cafe | Aktepe'de Lezzetin Yeni Adresi</title>
+    
+    <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#09090b',
+                        'dark-lighter': '#18181b',
+                        'slate-dark': '#0f172a',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8C2C',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for extra premium feel */
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-gradient-gold {
+            background: linear-gradient(135deg, #D4AF37, #AA8C2C);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .gold-glow-strong {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .glass-panel:hover {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-dark">
+
+    <!-- 1. Premium Glassmorphism Navbar -->
+    <nav class="fixed w-full z-50 bg-dark/40 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="font-serif text-3xl font-bold tracking-wider text-gradient-gold">SARAYIM</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium">Anasayfa</a>
+                    <a href="#konsept" class="text-gray-300 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium">Konsept</a>
+                    <a href="#galeri" class="text-gray-300 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium">Galeri</a>
+                    <a href="#yorumlar" class="text-gray-300 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium">Yorumlar</a>
+                    <a href="#iletisim" class="text-gray-300 hover:text-gold transition-colors text-sm uppercase tracking-widest font-medium">İletişim</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#iletisim" class="flex items-center gap-2 bg-gradient-gold text-dark font-semibold px-6 py-2.5 rounded-full hover:scale-105 transition-transform gold-glow">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Masayı Ayırt
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-gold focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-lighter border-b border-white/10 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-gray-300 hover:text-gold uppercase tracking-wider text-sm font-medium">Anasayfa</a>
+                <a href="#konsept" class="block px-3 py-2 text-gray-300 hover:text-gold uppercase tracking-wider text-sm font-medium">Konsept</a>
+                <a href="#galeri" class="block px-3 py-2 text-gray-300 hover:text-gold uppercase tracking-wider text-sm font-medium">Galeri</a>
+                <a href="#iletisim" class="block px-3 py-2 text-gray-300 hover:text-gold uppercase tracking-wider text-sm font-medium">İletişim</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Cinematic Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 right-0 -z-10 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-gold/10 via-dark to-dark"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="reveal mt-12 lg:mt-0 z-10">
+                    <div class="inline-block px-4 py-1 rounded-full border border-gold/30 bg-gold/5 text-gold text-sm font-medium mb-6 tracking-widest uppercase">
+                        Aktepe'de Lezzetin Yeni Adresi
+                    </div>
+                    <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight mb-6">
+                        Aktepe'de <br>
+                        <span class="text-gradient-gold">Saray Usulü</span> <br>
+                        Bir Lezzet Deneyimi
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-lg font-light leading-relaxed">
+                        Doğal et, zengin menü ve konfor bir arada. Mehmet Atalay kuruculuğunda, damak çatlatan lezzetler premium bir ambiyansta sizlerle buluşuyor.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#iletisim" class="text-center bg-gradient-gold text-dark font-semibold px-8 py-4 rounded-full hover:scale-105 transition-all duration-300 gold-glow">
+                            Hemen Rezervasyon Yap
+                        </a>
+                        <a href="#iletisim" class="text-center bg-transparent border border-gold text-gold font-semibold px-8 py-4 rounded-full hover:bg-gold/10 transition-all duration-300">
+                            Mekanı Ara
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="reveal relative animate-float">
+                    <div class="relative rounded-2xl overflow-hidden gold-glow shadow-2xl">
+                        <!-- Premium overlay gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200" alt="Sarayım Restaurant Gece Görünümü" class="w-full h-[600px] object-cover rounded-2xl scale-105 hover:scale-100 transition-transform duration-700">
+                    </div>
+                    <!-- Decorative blur behind image -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-gold/20 rounded-full blur-[80px] -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Hızlı Bilgi & Çalışma Saatleri Şeridi -->
+    <div class="border-y border-gold/20 bg-gold/5 py-4 w-full">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-12 text-sm md:text-base font-medium text-gold/80 tracking-wide">
+            <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+                Haftanın Her Günü Açılış: 09:00 – Kapanış: 02:00
+            </div>
+            <div class="hidden sm:block w-1.5 h-1.5 rounded-full bg-gold/50"></div>
+            <div class="flex items-center gap-2">
+                <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+                Rezervasyon & Paket Servis Aktif
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Sarayım Lezzet Köşeleri (4'lü Premium Grid) -->
+    <section id="konsept" class="py-32 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Çok Yönlü <span class="text-gradient-gold">Hizmet Anlayışı</span></h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">Her damağa hitap eden özenle seçilmiş köşelerimizde günün her saati kendinizi özel hissedeceksiniz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- Card 1 -->
+                <div class="group glass-panel rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                    <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                        <i data-lucide="beef" class="w-7 h-7 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-3 text-white group-hover:text-gold transition-colors">Kasap & Izgara</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Özel çiftliklerden gelen, ustalıkla dinlendirilmiş doğal ve taze et seçenekleri ile gerçek ızgara deneyimi.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group glass-panel rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                    <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                        <i data-lucide="flame" class="w-7 h-7 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-3 text-white group-hover:text-gold transition-colors">Taş Fırın</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Odun ateşinde pişen sıcacık, ince hamurlu pideler, çıtır lahmacunlar ve özel spesiyal fırın lezzetleri.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group glass-panel rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                    <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                        <i data-lucide="gem" class="w-7 h-7 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-3 text-white group-hover:text-gold transition-colors">Saray Tatlıları</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Başta enfes künefemiz olmak üzere, gününüzü tatlandıracak eşsiz geleneksel ve modern saray lezzetleri.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group glass-panel rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2 cursor-pointer">
+                    <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                        <i data-lucide="coffee" class="w-7 h-7 text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-3 text-white group-hover:text-gold transition-colors">Modern Cafe</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Yemek sonrası keyfinizi ikiye katlayacak uzman baristalarımızdan dünya kahveleri ve özel milkshake'ler.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Hikayemiz & Kalite Standartlarımız -->
+    <section class="py-32 bg-dark-lighter relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Biz <span class="text-gradient-gold">Kimiz?</span></h2>
+                    <div class="w-16 h-1 bg-gold rounded-full mb-8"></div>
+                    
+                    <div class="space-y-6 text-gray-300 font-light leading-relaxed text-lg">
+                        <p>
+                            <strong class="text-white font-medium">Mehmet Atalay</strong> kuruculuğunda Aktepe'ye kazandırılan bu lüks konsept, bölgenin gastronomi anlayışına yepyeni bir soluk getirmek amacıyla doğdu. "Sarayım" ismi, misafirlerimize yaşatmak istediğimiz asil ağırlama kültürünü temsil etmektedir.
+                        </p>
+                        <p>
+                            Vizyonumuz; sadece bir yemek molası değil, unutulmaz bir lezzet deneyimi sunmaktır. Bu yolda en büyük kırmızı çizgimiz <span class="text-gold">doğallık ve hijyendir</span>. 
+                        </p>
+                        <div class="pl-6 border-l-2 border-gold/50 my-8 py-2">
+                            <p class="italic text-gray-400">
+                                "Mutfağımıza giren her malzeme, en taze haliyle seçilir. Etlerimizin doğallığı, ustalarımızın tecrübesiyle buluştuğunda ortaya çıkan sonuç; damaklarda iz bırakan bir sanattır."
+                            </p>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold flex-shrink-0"></i>
+                                <span>Açık ve tam hijyenik modern mutfak konsepti.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold flex-shrink-0"></i>
+                                <span>Günlük temin edilen yöresel ve %100 doğal malzemeler.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold flex-shrink-0"></i>
+                                <span>Güler yüzlü, profesyonel ve misafir odaklı servis ekibi.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="reveal relative h-[700px] rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=80&w=800" alt="Şef ve Izgara" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8 bg-dark/60 backdrop-blur-md border border-white/10 p-6 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-xl">Ustalık ve Kalite</h4>
+                                <p class="text-gray-400 text-sm">Her tabakta bir sanat eseri.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Görsel Hikaye & Canlı Galeri (Instagram Esintisi) -->
+    <section id="galeri" class="py-32 bg-dark-lighter">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Mekandan <span class="text-gradient-gold">Kareler</span></h2>
+                    <p class="text-gray-400 font-light">Sarayım'ın lüks ambiyansına ve mutfak sanatına göz atın.</p>
+                </div>
+                <a href="#iletisim" class="hidden md:flex items-center gap-2 text-gold hover:text-white transition-colors">
+                    Instagram'da Takip Et <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+                <!-- Gallery Item 1 -->
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="İç Mekan Salon" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-serif text-xl mb-1">Lüks İç Mekan</h4>
+                        <p class="text-gold text-sm">Saray tavan mimarili, gold detaylı salonumuz.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer lg:-translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" alt="Dış Cephe" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-serif text-xl mb-1">Görkemli Cephe</h4>
+                        <p class="text-gold text-sm">Işıklı dış cephemiz ve geniş otopark alanımız.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=800" alt="Sıcak Künefe" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-serif text-xl mb-1">Künefe Şöleni</h4>
+                        <p class="text-gold text-sm">Fıstıklı, sıcak Antep künefesi sunumu.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl group cursor-pointer lg:-translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1553787762-b5f528160928?auto=format&fit=crop&q=80&w=800" alt="Premium Milkshake" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-serif text-xl mb-1">Renkli Tatlar</h4>
+                        <p class="text-gold text-sm">Çilekli ve kremalı premium lüks milkshake.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden reveal">
+                <a href="#iletisim" class="inline-flex items-center gap-2 text-gold hover:text-white transition-colors border border-gold/30 rounded-full px-6 py-2">
+                    Instagram'da Gör <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Müşteri Deneyimleri & Yorumlar -->
+    <section id="yorumlar" class="py-32 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Misafir <span class="text-gradient-gold">Deneyimleri</span></h2>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 font-light">Bizim için en büyük ödül, misafirlerimizin yüzündeki tebessümdür.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Review 1 -->
+                <div class="bg-zinc-900 border border-white/5 rounded-2xl p-8 hover:border-gold/30 transition-colors relative">
+                    <i data-lucide="quote" class="absolute top-6 right-6 w-12 h-12 text-white/5"></i>
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 italic font-light leading-relaxed">
+                        "Aktepe'de böyle bir ambiyans beklemiyordum. Mekan çok lüks ve temiz. Özellikle o künefe lezzeti harika, kesinlikle denemelisiniz!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">A</div>
+                        <div>
+                            <h5 class="text-white font-medium">Ahmet Y.</h5>
+                            <span class="text-gray-500 text-sm">Google Yorumu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-zinc-900 border border-white/5 rounded-2xl p-8 hover:border-gold/30 transition-colors relative md:-translate-y-4">
+                    <i data-lucide="quote" class="absolute top-6 right-6 w-12 h-12 text-white/5"></i>
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 italic font-light leading-relaxed">
+                        "Etleri lokum gibi... Ailemle akşam yemeği için geldik, kapıdan girdiğiniz an kaliteyi hissediyorsunuz. Mehmet Bey'e ve ekibine teşekkürler."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">E</div>
+                        <div>
+                            <h5 class="text-white font-medium">Elif S.</h5>
+                            <span class="text-gray-500 text-sm">Google Yorumu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-zinc-900 border border-white/5 rounded-2xl p-8 hover:border-gold/30 transition-colors relative">
+                    <i data-lucide="quote" class="absolute top-6 right-6 w-12 h-12 text-white/5"></i>
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 italic font-light leading-relaxed">
+                        "Izgara sonrası içtiğim milkshake çok başarılıydı. Hem yemekler hem de cafe bölümü çok kaliteli düşünülmüş. Tam bir Saray konsepti."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold font-bold">M</div>
+                        <div>
+                            <h5 class="text-white font-medium">Mustafa K.</h5>
+                            <span class="text-gray-500 text-sm">Google Yorumu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Sürtünmesiz Hızlı İletişim & Konum Alanı -->
+    <section id="iletisim" class="py-32 bg-dark-lighter border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Map Placeholder -->
+                <div class="reveal w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl relative group bg-zinc-900 border border-white/10">
+                    <!-- Styling a placeholder map to look like dark mode google maps -->
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-40 mix-blend-luminosity"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-dark/80 backdrop-blur-md px-8 py-6 rounded-2xl border border-gold/30 text-center transform transition-transform group-hover:scale-105">
+                            <i data-lucide="map-pin" class="w-10 h-10 text-gold mx-auto mb-3"></i>
+                            <h4 class="text-white font-serif text-xl mb-2">Sarayım Restaurant</h4>
+                            <p class="text-gray-400 text-sm">Aktepe, Keçiören / Ankara</p>
+                            <button class="mt-4 text-gold text-sm underline underline-offset-4 hover:text-white transition-colors">Haritada Aç</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info & CTAs -->
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 uppercase tracking-wide">
+                        Tek Tıkla <span class="text-gradient-gold">Ulaşın</span><br>
+                        Masanızı Hazırlayalım.
+                    </h2>
+                    <p class="text-gray-400 font-light text-lg mb-10">Özel günleriniz, aile yemekleriniz veya keyifli bir mola için hemen yerinizi ayırtın. Lezzet sarayında yeriniz hazır.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- WhatsApp CTA -->
+                        <a href="javascript:void(0)" class="w-full flex items-center justify-center gap-4 bg-[#25D366] text-white font-semibold text-lg py-5 rounded-xl hover:bg-[#20bd5a] transition-all hover:-translate-y-1 shadow-[0_10px_20px_rgba(37,211,102,0.2)]">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            WhatsApp ile Sipariş & Rezervasyon
+                        </a>
+
+                        <!-- Direct Call CTA -->
+                        <a href="javascript:void(0)" class="w-full flex items-center justify-center gap-4 bg-transparent border border-gold text-gold font-semibold text-lg py-5 rounded-xl hover:bg-gold/10 transition-all hover:-translate-y-1">
+                            <i data-lucide="phone-call" class="w-6 h-6"></i>
+                            Mekanı Doğrudan Ara
+                        </a>
+                    </div>
+
+                    <!-- Instagram Badge -->
+                    <div class="mt-12 pt-8 border-t border-white/10 flex items-center gap-4">
+                        <div class="p-3 bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-500 rounded-full text-white">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm">Bizi Sosyal Medyada Takip Edin</p>
+                            <a href="javascript:void(0)" class="text-white font-medium hover:text-gold transition-colors">@sarayimrestaurantcafe</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Minimalist Footer -->
+    <footer class="py-10 bg-dark text-center border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-serif text-2xl font-bold tracking-wider text-gold mb-6 opacity-80">SARAYIM</h2>
+            <p class="text-zinc-500 text-sm md:text-base font-light">
+                © 2026 Sarayım Restaurant & Cafe. Mehmet Atalay Kurucu Ortaklığıyla.<br class="md:hidden"> Tüm Hakları Saklıdır.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/90', 'shadow-lg');
+                navbar.classList.remove('bg-dark/40');
+            } else {
+                navbar.classList.add('bg-dark/40');
+                navbar.classList.remove('bg-dark/90', 'shadow-lg');
+            }
+        });
+
+        // Intersection Observer for Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
